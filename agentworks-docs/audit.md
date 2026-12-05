@@ -95,3 +95,11 @@ Nhóm 2 người làm trong 90 phút nên cấu hình AgentWorks siêu gọn:
 **Context**: All test suites green. Ready for Build and Verify stage.
 
 ---
+
+## Extras Implementation - Complete
+**Timestamp**: 2026-12-05T03:50:00Z
+**User Reply**: "Now implement the remaining Extras..."
+**Agent Reply**: All 6 extras implemented. seed ✅. pytest 65/65 ✅. Vitest 25/25 ✅. Playwright 1/1 ✅.
+**Context**: Sort, delete, status/cancel-restore, lookup, overview, free-shipping bar + expandable lines.
+
+---

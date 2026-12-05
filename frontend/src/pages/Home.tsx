@@ -22,6 +22,13 @@ const GRADES = [
   { value: 'Parts', label: 'Parts — For parts' },
 ]
 
+const SORTS = [
+  { value: '', label: 'Default order' },
+  { value: 'price-asc', label: 'Price: low to high' },
+  { value: 'price-desc', label: 'Price: high to low' },
+  { value: 'battery-desc', label: 'Battery: high to low' },
+]
+
 const API_BASE = 'http://localhost:8000'
 
 export default function Home() {
@@ -29,6 +36,7 @@ export default function Home() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
   const [grade, setGrade] = useState('')
+  const [sort, setSort] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -40,6 +48,13 @@ export default function Home() {
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false))
   }, [search, category, grade])
+
+  const sorted = [...products].sort((a, b) => {
+    if (sort === 'price-asc') return a.price - b.price
+    if (sort === 'price-desc') return b.price - a.price
+    if (sort === 'battery-desc') return (b.battery ?? -1) - (a.battery ?? -1)
+    return 0
+  })
 
   return (
     <main style={{ padding: '24px', maxWidth: 1200, margin: '0 auto' }}>
@@ -79,6 +94,16 @@ export default function Home() {
             </option>
           ))}
         </select>
+        <select
+          data-testid="home-sort"
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          style={inputStyle}
+        >
+          {SORTS.map((s) => (
+            <option key={s.value} value={s.value}>{s.label}</option>
+          ))}
+        </select>
       </div>
 
       {error && (
@@ -96,7 +121,7 @@ export default function Home() {
             gap: 20,
           }}
         >
-          {products.map((p) => (
+          {sorted.map((p) => (
             <Link
               key={p.id}
               to={`/products/${p.id}`}
@@ -157,7 +182,7 @@ export default function Home() {
               </article>
             </Link>
           ))}
-          {products.length === 0 && (
+          {sorted.length === 0 && (
             <p style={{ color: 'var(--color-text-muted)', gridColumn: '1/-1' }}>
               No products found.
             </p>

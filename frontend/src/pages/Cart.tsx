@@ -82,6 +82,31 @@ export default function Cart() {
 
       {/* Totals */}
       <div style={{ maxWidth: 320, marginLeft: 'auto' }}>
+        {/* Free-shipping progress indicator */}
+        {shipping > 0 && (
+          <div style={{ marginBottom: 16, padding: '12px 14px', backgroundColor: 'var(--color-surface)', borderRadius: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 6 }}>
+              <span>Add <strong><MoneyDisplay amount={SHIPPING_THRESHOLD - subtotal} /></strong> more for free shipping</span>
+            </div>
+            <div style={{ height: 6, borderRadius: 3, backgroundColor: '#e0e8ea', overflow: 'hidden' }}>
+              <div
+                style={{
+                  height: '100%',
+                  width: `${Math.min(100, (subtotal / SHIPPING_THRESHOLD) * 100)}%`,
+                  backgroundColor: 'var(--color-primary)',
+                  borderRadius: 3,
+                  transition: 'width 0.3s',
+                }}
+              />
+            </div>
+          </div>
+        )}
+        {shipping === 0 && (
+          <div style={{ marginBottom: 16, padding: '10px 14px', backgroundColor: 'var(--color-surface)', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: '1rem' }}>🎉</span>
+            <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-primary-dark)' }}>Free shipping unlocked!</span>
+          </div>
+        )}
         <div style={rowStyle}>
           <span>Subtotal</span>
           <MoneyDisplay amount={subtotal} />

@@ -159,6 +159,19 @@ def create_product(payload: ProductIn, conn: Connection = Depends(get_db)):
     return _row_to_dict(row)
 
 
+@router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_product(product_id: str, conn: Connection = Depends(get_db)):
+    existing = conn.execute(
+        select(products_table).where(products_table.c.id == product_id)
+    ).fetchone()
+    if not existing:
+        raise HTTPException(status_code=404, detail="Product not found")
+    conn.execute(
+        products_table.delete().where(products_table.c.id == product_id)
+    )
+    conn.commit()
+
+
 @router.put("/{product_id}", response_model=ProductOut)
 def update_product(
     product_id: str,

@@ -37,33 +37,41 @@ export default function Header() {
 
       <nav style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
         {!isAdmin && (
-          <Link
-            to="/cart"
-            style={{
-              color: 'var(--color-sea-mist)',
-              textDecoration: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-            }}
-          >
-            <span>Cart</span>
-            {itemCount > 0 && (
-              <span
-                style={{
-                  backgroundColor: 'var(--color-alert)',
-                  color: '#fff',
-                  borderRadius: '999px',
-                  padding: '1px 7px',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  fontFamily: 'var(--font-mono)',
-                }}
-              >
-                {itemCount}
-              </span>
-            )}
-          </Link>
+          <>
+            <Link
+              to="/lookup"
+              style={{ color: 'var(--color-sea-mist)', textDecoration: 'none', fontSize: '0.9rem' }}
+            >
+              Track order
+            </Link>
+            <Link
+              to="/cart"
+              style={{
+                color: 'var(--color-sea-mist)',
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              <span>Cart</span>
+              {itemCount > 0 && (
+                <span
+                  style={{
+                    backgroundColor: 'var(--color-alert)',
+                    color: '#fff',
+                    borderRadius: '999px',
+                    padding: '1px 7px',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-mono)',
+                  }}
+                >
+                  {itemCount}
+                </span>
+              )}
+            </Link>
+          </>
         )}
         {isAdmin ? (
           <Link to="/" style={{ color: 'var(--color-sea-mist)', textDecoration: 'none' }}>

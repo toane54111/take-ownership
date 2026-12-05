@@ -102,3 +102,28 @@ export function updateProduct(id: string, data: Partial<Product>): Promise<Produ
     body: JSON.stringify(data),
   })
 }
+
+export function deleteProduct(id: string): Promise<void> {
+  return request<void>(`/products/${id}`, { method: 'DELETE' })
+}
+
+export function updateOrderStatus(id: number, status: string): Promise<Order> {
+  return request<Order>(`/orders/${id}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  })
+}
+
+export interface AdminOverview {
+  revenue: number
+  order_count: number
+  low_stock: { id: string; name: string; category: string; stock: number; price: number }[]
+}
+
+export function getAdminOverview(): Promise<AdminOverview> {
+  return request<AdminOverview>('/orders/overview/summary')
+}
+
+export function lookupOrders(phone: string): Promise<Order[]> {
+  return request<Order[]>(`/orders?phone=${encodeURIComponent(phone)}`)
+}

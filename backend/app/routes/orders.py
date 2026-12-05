@@ -4,7 +4,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, field_validator
-from sqlalchemy import select
+from sqlalchemy import select, func, update
 from sqlalchemy.engine import Connection
 
 from ..db import get_db
@@ -74,9 +74,53 @@ class OrderOut(BaseModel):
     lines: list[OrderLineOut] = []
 
 
+class StatusIn(BaseModel):
+    status: str
+
+    @field_validator("status")
+    @classmethod
+    def valid_status(cls, v: str) -> str:
+        if v not in ("New", "Shipping", "Completed", "Cancelled"):
+            raise ValueError("status must be New, Shipping, Completed or Cancelled")
+        return v
+
+
+class AdminOverviewOut(BaseModel):
+    revenue: int
+    order_count: int
+    low_stock: list[dict]
+
+
 # ---------------------------------------------------------------------------
-# Endpoints
+# Endpoints — specific paths BEFORE parameterised paths
 # ---------------------------------------------------------------------------
+
+@router.get("/overview/summary", response_model=AdminOverviewOut)
+def admin_overview(conn: Connection = Depends(get_db)):
+    """Revenue, order count, and low-stock list (stock <= 3)."""
+    from ..models import products_table as pt
+
+    revenue_row = conn.execute(
+        select(func.coalesce(func.sum(orders_table.c.total), 0))
+        .where(orders_table.c.status != "Cancelled")
+    ).fetchone()
+    revenue = int(revenue_row[0]) if revenue_row else 0
+
+    count_row = conn.execute(
+        select(func.count()).select_from(orders_table)
+    ).fetchone()
+    order_count = int(count_row[0]) if count_row else 0
+
+    low_rows = conn.execute(
+        select(pt).where(pt.c.stock <= 3).order_by(pt.c.stock)
+    ).fetchall()
+    low_stock = [
+        {"id": r.id, "name": r.name, "category": r.category, "stock": r.stock, "price": r.price}
+        for r in low_rows
+    ]
+
+    return AdminOverviewOut(revenue=revenue, order_count=order_count, low_stock=low_stock)
+
 
 @router.post("", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
 def create_order(payload: OrderIn, conn: Connection = Depends(get_db)):
@@ -151,10 +195,12 @@ def create_order(payload: OrderIn, conn: Connection = Depends(get_db)):
 
 
 @router.get("", response_model=list[OrderOut])
-def list_orders(conn: Connection = Depends(get_db)):
+def list_orders(phone: Optional[str] = None, conn: Connection = Depends(get_db)):
     order_rows = conn.execute(
         select(orders_table).order_by(orders_table.c.created_at.desc())
     ).fetchall()
+    if phone:
+        order_rows = [o for o in order_rows if o.customer_phone == phone]
     result = []
     for order_row in order_rows:
         lines_rows = conn.execute(
@@ -164,6 +210,45 @@ def list_orders(conn: Connection = Depends(get_db)):
         ).fetchall()
         result.append(_build_order_out(order_row, lines_rows))
     return result
+
+
+@router.patch("/{order_id}/status", response_model=OrderOut)
+def update_order_status(order_id: int, payload: StatusIn, conn: Connection = Depends(get_db)):
+    order_row = conn.execute(
+        select(orders_table).where(orders_table.c.id == order_id)
+    ).fetchone()
+    if not order_row:
+        raise HTTPException(status_code=404, detail="Order not found")
+
+    old_status = order_row.status
+    new_status = payload.status
+
+    # Restore stock only on transition INTO Cancelled from a non-Cancelled state
+    if new_status == "Cancelled" and old_status != "Cancelled":
+        lines_rows = conn.execute(
+            select(order_lines_table).where(order_lines_table.c.order_id == order_id)
+        ).fetchall()
+        for line in lines_rows:
+            conn.execute(
+                update(products_table)
+                .where(products_table.c.id == line.product_id)
+                .values(stock=products_table.c.stock + line.quantity)
+            )
+
+    conn.execute(
+        update(orders_table)
+        .where(orders_table.c.id == order_id)
+        .values(status=new_status)
+    )
+    conn.commit()
+
+    updated_row = conn.execute(
+        select(orders_table).where(orders_table.c.id == order_id)
+    ).fetchone()
+    lines_rows = conn.execute(
+        select(order_lines_table).where(order_lines_table.c.order_id == order_id)
+    ).fetchall()
+    return _build_order_out(updated_row, lines_rows)
 
 
 @router.get("/{order_id}", response_model=OrderOut)

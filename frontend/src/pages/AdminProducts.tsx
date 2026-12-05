@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createProduct, getProducts, updateProduct } from '../api'
+import { createProduct, deleteProduct, getProducts, updateProduct } from '../api'
 import type { Product } from '../api'
 import BatteryBar from '../components/BatteryBar'
 import GradeBadge from '../components/GradeBadge'
@@ -53,6 +53,7 @@ export default function AdminProducts() {
   const [form, setForm] = useState<FormData>(emptyForm)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [confirmDelete, setConfirmDelete] = useState<Product | null>(null)
   const firstInputRef = useRef<HTMLInputElement>(null)
 
   function loadProducts() {
@@ -154,6 +155,13 @@ export default function AdminProducts() {
                   <td style={tdStyle}>{p.stock}</td>
                   <td style={tdStyle}>
                     <button onClick={() => openEdit(p)} style={btnSecondary}>Edit</button>
+                    {' '}
+                    <button
+                      onClick={() => setConfirmDelete(p)}
+                      style={{ ...btnSecondary, color: 'var(--color-alert)', borderColor: 'var(--color-alert)' }}
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -209,6 +217,30 @@ export default function AdminProducts() {
                 <button type="submit" disabled={saving} style={btnPrimary}>{saving ? 'Saving…' : 'Save'}</button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Delete confirmation */}
+      {confirmDelete && (
+        <div style={overlay} onClick={() => setConfirmDelete(null)}>
+          <div style={{ ...modal, maxWidth: 400, textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginBottom: 12, fontSize: '1.1rem' }}>Delete product?</h2>
+            <p style={{ marginBottom: 20, color: 'var(--color-text-muted)' }}>
+              <strong>{confirmDelete.name}</strong> will be permanently deleted.
+            </p>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+              <button onClick={() => setConfirmDelete(null)} style={btnSecondary}>Cancel</button>
+              <button
+                onClick={async () => {
+                  await deleteProduct(confirmDelete.id)
+                  setConfirmDelete(null)
+                  loadProducts()
+                }}
+                style={{ ...btnPrimary, backgroundColor: 'var(--color-alert)', color: '#fff' }}
+              >
+                Delete
+              </button>
+            </div>
           </div>
         </div>
       )}
