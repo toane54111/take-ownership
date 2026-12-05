@@ -41,9 +41,10 @@
 - [ ] Non-Functional Requirements — SKIPPED (per user instruction, stack fixed)
 - [ ] Non-Functional Requirements Design — SKIPPED (per user instruction)
 - [ ] Infrastructure Design — SKIPPED (per user instruction, stack fixed)
-- [ ] Implementation — PENDING
-  - Sub-track A: Backend + Admin (member 1)
-  - Sub-track B: Storefront (member 2)
+- [ ] Implementation — IN PROGRESS (Part 1 Planning COMPLETE — awaiting Part 2 approval)
+  - Sub-track A: Backend + Admin (member 1) — 16 steps
+  - Sub-track B: Storefront (member 2) — 20 steps
+  - Integration checks: 5
 - [ ] Build and Verify — PENDING
 
 ### OPERATE PHASE
@@ -51,6 +52,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: DEFINE → Ready for DELIVER
-- **Active Stage**: Awaiting Implementation approval
-- **Next Stage**: Implementation (Part 1 — Planning)
-- **Status**: Delivery Planning Complete — awaiting user approval
+- **Active Stage**: Implementation Part 1 — Planning Complete
+- **Next Stage**: Implementation Part 2 — Generation (awaiting approval)
+- **Status**: Implementation plan written — awaiting user approval to start code generation
