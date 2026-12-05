@@ -141,7 +141,7 @@ export default function Product() {
               cursor: soldOut || overStock ? 'not-allowed' : 'pointer',
             }}
           >
-            {added ? 'Added!' : soldOut ? 'Sold out' : 'Add to cart'}
+            {added ? 'Added' : soldOut ? 'Sold out' : 'Add to cart'}
           </button>
         </div>
       </div>

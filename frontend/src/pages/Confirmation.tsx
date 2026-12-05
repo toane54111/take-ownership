@@ -31,7 +31,7 @@ export default function Confirmation() {
         }}
       >
         <div style={{ fontSize: '2.5rem', marginBottom: 16 }}>✓</div>
-        <h1 style={{ marginBottom: 8, fontSize: '1.4rem' }}>Order placed!</h1>
+        <h1 style={{ marginBottom: 8, fontSize: '1.4rem' }}>Order placed</h1>
         <p style={{ color: 'var(--color-text-muted)', marginBottom: 24 }}>
           We'll prepare your devices. No online payment needed.
         </p>

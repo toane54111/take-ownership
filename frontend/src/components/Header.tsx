@@ -36,53 +36,45 @@ export default function Header() {
       </Link>
 
       <nav style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-        {!isAdmin && (
+        {isAdmin ? (
           <>
-            <Link
-              to="/lookup"
-              style={{ color: 'var(--color-sea-mist)', textDecoration: 'none', fontSize: '0.9rem' }}
-            >
-              Track order
-            </Link>
+            <Link to="/admin/products" style={navLink}>Products</Link>
+            <Link to="/admin/orders" style={navLink}>Orders & Overview</Link>
+            <Link to="/" style={navLink}>Store</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/lookup" style={navLink}>Track order</Link>
             <Link
               to="/cart"
-              style={{
-                color: 'var(--color-sea-mist)',
-                textDecoration: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-              }}
+              style={{ ...navLink, display: 'flex', alignItems: 'center', gap: 6 }}
             >
               <span>Cart</span>
-              {itemCount > 0 && (
-                <span
-                  style={{
-                    backgroundColor: 'var(--color-alert)',
-                    color: '#fff',
-                    borderRadius: '999px',
-                    padding: '1px 7px',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    fontFamily: 'var(--font-mono)',
-                  }}
-                >
-                  {itemCount}
-                </span>
-              )}
+              <span
+                style={{
+                  backgroundColor: itemCount > 0 ? 'var(--color-alert)' : 'rgba(255,255,255,0.2)',
+                  color: '#fff',
+                  borderRadius: '999px',
+                  padding: '1px 7px',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  fontFamily: 'var(--font-mono)',
+                  minWidth: 20,
+                  textAlign: 'center',
+                }}
+              >
+                {itemCount}
+              </span>
             </Link>
+            <Link to="/admin/products" style={navLink}>Admin</Link>
           </>
-        )}
-        {isAdmin ? (
-          <Link to="/" style={{ color: 'var(--color-sea-mist)', textDecoration: 'none' }}>
-            Store
-          </Link>
-        ) : (
-          <Link to="/admin/products" style={{ color: 'var(--color-sea-mist)', textDecoration: 'none' }}>
-            Admin
-          </Link>
         )}
       </nav>
     </header>
   )
+}
+
+const navLink: React.CSSProperties = {
+  color: 'var(--color-sea-mist)',
+  textDecoration: 'none',
 }

@@ -104,7 +104,7 @@ export default function Cart() {
         {shipping === 0 && (
           <div style={{ marginBottom: 16, padding: '10px 14px', backgroundColor: 'var(--color-surface)', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={{ fontSize: '1rem' }}>🎉</span>
-            <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-primary-dark)' }}>Free shipping unlocked!</span>
+            <span style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--color-primary-dark)' }}>Free shipping unlocked.</span>
           </div>
         )}
         <div style={rowStyle}>

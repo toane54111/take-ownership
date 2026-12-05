@@ -103,3 +103,11 @@ Nhóm 2 người làm trong 90 phút nên cấu hình AgentWorks siêu gọn:
 **Context**: Sort, delete, status/cancel-restore, lookup, overview, free-shipping bar + expandable lines.
 
 ---
+
+## Final Polish + SUBMISSION.md
+**Timestamp**: 2026-12-05T03:58:00Z
+**User Reply**: "Final quick polish + SUBMISSION.md before submission..."
+**Agent Reply**: Header admin nav, always-show cart count, 3x exclamation mark removal, SUBMISSION.md created. seed ✅. pytest 65/65 ✅. Vitest 25/25 ✅. Playwright 1/1 ✅.
+**Context**: Project complete. All tests green.
+
+---
