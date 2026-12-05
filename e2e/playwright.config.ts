@@ -14,9 +14,9 @@ export default defineConfig({
     cwd: '..',
     url: 'http://localhost:5173',
     timeout: 60000,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     env: {
-      DATABASE_URL: 'sqlite:///./test.db',
+      DATABASE_URL: 'sqlite:///./data/test-e2e.db',
     },
   },
 })

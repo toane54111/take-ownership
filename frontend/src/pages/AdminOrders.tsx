@@ -50,7 +50,7 @@ export default function AdminOrders() {
               {orders.map((o) => (
                 <tr key={o.id} style={{ borderBottom: '1px solid #e8f0f2' }}>
                   <td style={tdStyle}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{o.code}</span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{o.order_code}</span>
                   </td>
                   <td style={tdStyle}>{o.customer_name}</td>
                   <td style={tdStyle}>{o.customer_phone}</td>

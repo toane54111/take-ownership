@@ -15,18 +15,17 @@ export interface Product {
 export interface OrderLine {
   product_id: string
   product_name: string
-  qty: number
+  quantity: number
   unit_price: number
 }
 
 export interface Order {
   id: number
-  code: string
+  order_code: string
   customer_name: string
   customer_phone: string
   customer_email: string
   customer_address: string
-  subtotal: number
   shipping_fee: number
   total: number
   status: 'New' | 'Shipping' | 'Completed' | 'Cancelled'
@@ -39,14 +38,13 @@ export interface CreateOrderPayload {
   customer_phone: string
   customer_email: string
   customer_address: string
-  lines: { product_id: string; qty: number }[]
+  lines: { product_id: string; quantity: number }[]
 }
 
 export interface CreateOrderResponse {
-  code: string
+  order_code: string
   total: number
   shipping_fee: number
-  subtotal: number
 }
 
 export interface ProductFilters {

@@ -87,3 +87,11 @@ Nhóm 2 người làm trong 90 phút nên cấu hình AgentWorks siêu gọn:
 **Context**: Three root-cause fixes applied: StaticPool, conn.commit() pattern, func.count() Core query.
 
 ---
+
+## Integration Fixes - Complete
+**Timestamp**: 2026-12-05T03:30:00Z
+**User Reply**: "Fix integration issues found after merging feat/frontend into main..."
+**Agent Reply**: 4 fixes applied. npm run seed ✅. Vitest 25/25 ✅. pytest 55/55 ✅. Playwright 1/1 ✅.
+**Context**: All test suites green. Ready for Build and Verify stage.
+
+---

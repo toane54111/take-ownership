@@ -92,11 +92,11 @@ FR-01 (catalogue) · FR-02 (product detail) · FR-03 (cart) · FR-04 (checkout) 
 
 ## Integration Checklist (both members)
 
-- [ ] **INT-01** Member 2 switches `api.ts` base URL from stub to `http://localhost:8000`; smoke-test `GET /products`.
-- [ ] **INT-02** Images load: `<img src="http://localhost:8000/images/macbook-air-m1.jpg">` returns 200.
-- [ ] **INT-03** Full buy flow: add iPhone 13 Pro to cart → checkout → confirm order code → `GET /products/d04` stock is `2`.
-- [ ] **INT-04** Admin: add new product → appears on Home page within 2 seconds.
-- [ ] **INT-05** `npm run seed` resets DB → Home page shows 10 original devices.
+- [x] **INT-01** Member 2 switches `api.ts` base URL from stub to `http://localhost:8000`; smoke-test `GET /products`.
+- [x] **INT-02** Images load: `<img src="http://localhost:8000/images/macbook-air-m1.jpg">` returns 200.
+- [x] **INT-03** Full buy flow: add iPhone 13 Pro to cart → checkout → confirm order code → `GET /products/d04` stock is `2`.
+- [x] **INT-04** Admin: add new product → appears on Home page within 2 seconds.
+- [x] **INT-05** `npm run seed` resets DB → Home page shows 10 original devices.
 
 ---
 

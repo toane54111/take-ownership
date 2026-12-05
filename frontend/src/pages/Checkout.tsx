@@ -62,10 +62,10 @@ export default function Checkout() {
         customer_phone: phone,
         customer_email: email,
         customer_address: address,
-        lines: lines.map((l) => ({ product_id: l.product.id, qty: l.qty })),
+        lines: lines.map((l) => ({ product_id: l.product.id, quantity: l.qty })),
       })
       clearCart()
-      navigate('/confirmation', { state: { code: result.code, total: result.total } })
+      navigate('/confirmation', { state: { code: result.order_code, total: result.total } })
     } catch (err: unknown) {
       setServerError(err instanceof Error ? err.message : 'Order failed.')
     } finally {
