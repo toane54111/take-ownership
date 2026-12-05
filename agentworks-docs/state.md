@@ -41,7 +41,7 @@
 - [ ] Non-Functional Requirements — SKIPPED (per user instruction, stack fixed)
 - [ ] Non-Functional Requirements Design — SKIPPED (per user instruction)
 - [ ] Infrastructure Design — SKIPPED (per user instruction, stack fixed)
-- [ ] Implementation — IN PROGRESS (Part 1 Planning COMPLETE — awaiting Part 2 approval)
+- [ ] Implementation — IN PROGRESS (Sub-track A COMPLETE ✅ — Sub-track B pending)
   - Sub-track A: Backend + Admin (member 1) — 16 steps
   - Sub-track B: Storefront (member 2) — 20 steps
   - Integration checks: 5

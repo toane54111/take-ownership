@@ -31,28 +31,28 @@ FR-01 (catalogue) · FR-02 (product detail) · FR-03 (cart) · FR-04 (checkout) 
 
 **Owns:** `backend/`, `seed.py`, `pyproject.toml`, `uv.lock`
 
-- [ ] **A-01** Create `pyproject.toml` and `uv.lock` at repo root; add FastAPI, uvicorn, SQLAlchemy, aiosqlite (or pysqlite), pytest, httpx.
-- [ ] **A-02** Create `backend/app/main.py` — FastAPI app factory, CORS for `localhost:5173`, mount `/images` static route to `seed/images/`.
-- [ ] **A-03** Create `backend/app/db.py` — SQLAlchemy Core engine + metadata; `get_db()` dependency; `init_db()` creates tables.
-- [ ] **A-04** Create `backend/app/models.py` — Table definitions: `products`, `orders`, `order_lines`.
-- [ ] **A-05** Create `seed.py` — reads `seed/seed-products.json`; drops and recreates tables; inserts categories, grades, products. Called by `npm run seed`.
-- [ ] **A-06** Call `init_db()` + auto-seed on app startup when DB is empty (lifespan event).
-- [ ] **A-07** Create `backend/app/rules/shipping.py` — `calculate_shipping(subtotal: int) -> int`; free ≥ 500 000, else 30 000.
-- [ ] **A-08** Create `backend/app/rules/stock.py` — `check_stock(product_id, qty, conn) -> bool`; `decrement_stock(product_id, qty, conn)`.
-- [ ] **A-09** Create `backend/tests/test_shipping.py` — pytest tests for shipping rule (boundary values: 499 999, 500 000, 1 000 000).
-- [ ] **A-10** Create `backend/tests/test_stock.py` — pytest tests for stock guard (exact stock, over stock, zero stock).
-- [ ] **A-11** Create `backend/app/routes/products.py` — endpoints:
+- [x] **A-01** Create `pyproject.toml` and `uv.lock` at repo root; add FastAPI, uvicorn, SQLAlchemy, aiosqlite (or pysqlite), pytest, httpx.
+- [x] **A-02** Create `backend/app/main.py` — FastAPI app factory, CORS for `localhost:5173`, mount `/images` static route to `seed/images/`.
+- [x] **A-03** Create `backend/app/db.py` — SQLAlchemy Core engine + metadata; `get_db()` dependency; `init_db()` creates tables.
+- [x] **A-04** Create `backend/app/models.py` — Table definitions: `products`, `orders`, `order_lines`.
+- [x] **A-05** Create `seed.py` — reads `seed/seed-products.json`; drops and recreates tables; inserts categories, grades, products. Called by `npm run seed`.
+- [x] **A-06** Call `init_db()` + auto-seed on app startup when DB is empty (lifespan event).
+- [x] **A-07** Create `backend/app/rules/shipping.py` — `calculate_shipping(subtotal: int) -> int`; free ≥ 500 000, else 30 000.
+- [x] **A-08** Create `backend/app/rules/stock.py` — `check_stock(product_id, qty, conn) -> bool`; `decrement_stock(product_id, qty, conn)`.
+- [x] **A-09** Create `backend/tests/test_shipping.py` — pytest tests for shipping rule (boundary values: 499 999, 500 000, 1 000 000).
+- [x] **A-10** Create `backend/tests/test_stock.py` — pytest tests for stock guard (exact stock, over stock, zero stock).
+- [x] **A-11** Create `backend/app/routes/products.py` — endpoints:
   - `GET /products` — list with optional `?search=`, `?category=`, `?grade=`
   - `GET /products/{id}`
   - `POST /products` (admin)
   - `PUT /products/{id}` (admin)
-- [ ] **A-12** Create `backend/app/routes/orders.py` — endpoints:
+- [x] **A-12** Create `backend/app/routes/orders.py` — endpoints:
   - `POST /orders` — validate stock, decrement stock, create order + lines, return order code
   - `GET /orders` — newest first (admin)
-- [ ] **A-13** Register routers in `main.py`; add `GET /health` ping endpoint.
-- [ ] **A-14** Create `backend/tests/conftest.py` — in-memory SQLite test DB fixture; `TestClient` fixture.
-- [ ] **A-15** Create `backend/tests/test_products.py` — basic CRUD tests via `TestClient`.
-- [ ] **A-16** Create `backend/tests/test_orders.py` — place order happy path + stock guard rejection.
+- [x] **A-13** Register routers in `main.py`; add `GET /health` ping endpoint.
+- [x] **A-14** Create `backend/tests/conftest.py` — in-memory SQLite test DB fixture; `TestClient` fixture.
+- [x] **A-15** Create `backend/tests/test_products.py` — basic CRUD tests via `TestClient`.
+- [x] **A-16** Create `backend/tests/test_orders.py` — place order happy path + stock guard rejection.
 
 ---
 
