@@ -1,0 +1,65 @@
+:root {
+  /* Fonts */
+  --font-heading: 'Instrument Sans', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-accent: 'Instrument Serif', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Brand colors */
+  --color-primary: #06D6A0;
+  --color-primary-dark: #04a87e;
+  --color-secondary: #FFC145;
+  --color-secondary-dark: #c9930a;
+  --color-tertiary: #F78C6B;
+  --color-tertiary-dark: #c95e36;
+  --color-info: #118AB2;
+  --color-alert: #EF476F;
+  --color-midnight: #073B4C;
+  --color-sea-mist: #CDD8DB;
+
+  /* Surfaces - light mode */
+  --color-bg: #F0F4F5;
+  --color-surface: #ffffff;
+  --color-text: #073B4C;
+  --color-text-muted: #5a7a86;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-midnight);
+}
+
+a {
+  color: var(--color-info);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+}

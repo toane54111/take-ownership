@@ -60,23 +60,23 @@ FR-01 (catalogue) · FR-02 (product detail) · FR-03 (cart) · FR-04 (checkout) 
 
 **Owns:** `frontend/`, root `package.json`, `e2e/`
 
-- [ ] **B-01** Create root `package.json` with scripts: `dev` (concurrently backend + frontend), `seed` (uv run seed.py), `test` (vitest + pytest + playwright); declare `frontend` as npm workspace; add `postinstall` running `uv sync`.
-- [ ] **B-02** Scaffold `frontend/` with Vite + React + TypeScript template (`npm create vite`); update `frontend/package.json` with Vitest, React Testing Library, React Router DOM, Axios (or fetch wrapper).
-- [ ] **B-03** Set up Google Fonts in `frontend/index.html` (Instrument Sans 400/600, Instrument Serif 400i, JetBrains Mono 400). Create `frontend/src/index.css` with CSS custom properties from `docs/BRAND.md` (colors, surfaces, font families).
-- [ ] **B-04** Create `frontend/src/components/MoneyDisplay.tsx` — formats integer VND as `190.000 ₫`; Vitest test.
-- [ ] **B-05** Create `frontend/src/components/GradeBadge.tsx` — badge with per-grade colour (A=Sea Green, B=Marigold, C=Coral, Parts=Raspberry); Vitest test.
-- [ ] **B-06** Create `frontend/src/components/BatteryBar.tsx` — visual bar 0–100% + numeric label; Vitest test.
-- [ ] **B-07** Create `frontend/src/components/Header.tsx` — logo + nav links + cart count badge (reads from CartContext).
-- [ ] **B-08** Create `frontend/src/api.ts` — typed fetch wrappers: `getProducts(filters)`, `getProduct(id)`, `createOrder(payload)`, `getOrders()`, `createProduct(data)`, `updateProduct(id, data)`.
-- [ ] **B-09** Create `frontend/src/context/CartContext.tsx` — cart state (lines: `{product, qty}`), `addToCart`, `updateQty`, `removeItem`, derived `itemCount`, `subtotal`; optionally persist to `localStorage`.
-- [ ] **B-10** Create `frontend/src/pages/Home.tsx` — product grid; search input (`data-testid="home-search"`), category select (`data-testid="home-category-filter"`), grade select (`data-testid="home-grade-filter"`); sold-out badge; calls `getProducts`.
-- [ ] **B-11** Create `frontend/src/pages/Product.tsx` — detail view; qty picker (`data-testid="product-qty-input"`); Add to Cart button (`data-testid="product-add-to-cart"`) disabled when stock = 0 or qty > stock.
-- [ ] **B-12** Create `frontend/src/pages/Cart.tsx` — line items, qty change, remove; subtotal + shipping + total display.
-- [ ] **B-13** Create `frontend/src/pages/Checkout.tsx` — form (name, phone, email, address); inline validation; submit calls `createOrder`; `data-testid` on every field and the submit button.
-- [ ] **B-14** Create `frontend/src/pages/Confirmation.tsx` — shows order code and total.
-- [ ] **B-15** Create `frontend/src/pages/AdminProducts.tsx` — product table; Add / Edit modal form; calls `createProduct` / `updateProduct`.
-- [ ] **B-16** Create `frontend/src/pages/AdminOrders.tsx` — orders table, newest first; calls `getOrders`.
-- [ ] **B-17** Create `frontend/src/main.tsx` — React root with `<BrowserRouter>`, `<CartProvider>`, routes:
+- [x] **B-01** Create root `package.json` with scripts: `dev` (concurrently backend + frontend), `seed` (uv run seed.py), `test` (vitest + pytest + playwright); declare `frontend` as npm workspace; add `postinstall` running `uv sync`.
+- [x] **B-02** Scaffold `frontend/` with Vite + React + TypeScript template (`npm create vite`); update `frontend/package.json` with Vitest, React Testing Library, React Router DOM, Axios (or fetch wrapper).
+- [x] **B-03** Set up Google Fonts in `frontend/index.html` (Instrument Sans 400/600, Instrument Serif 400i, JetBrains Mono 400). Create `frontend/src/index.css` with CSS custom properties from `docs/BRAND.md` (colors, surfaces, font families).
+- [x] **B-04** Create `frontend/src/components/MoneyDisplay.tsx` — formats integer VND as `190.000 ₫`; Vitest test.
+- [x] **B-05** Create `frontend/src/components/GradeBadge.tsx` — badge with per-grade colour (A=Sea Green, B=Marigold, C=Coral, Parts=Raspberry); Vitest test.
+- [x] **B-06** Create `frontend/src/components/BatteryBar.tsx` — visual bar 0–100% + numeric label; Vitest test.
+- [x] **B-07** Create `frontend/src/components/Header.tsx` — logo + nav links + cart count badge (reads from CartContext).
+- [x] **B-08** Create `frontend/src/api.ts` — typed fetch wrappers: `getProducts(filters)`, `getProduct(id)`, `createOrder(payload)`, `getOrders()`, `createProduct(data)`, `updateProduct(id, data)`.
+- [x] **B-09** Create `frontend/src/context/CartContext.tsx` — cart state (lines: `{product, qty}`), `addToCart`, `updateQty`, `removeItem`, derived `itemCount`, `subtotal`; optionally persist to `localStorage`.
+- [x] **B-10** Create `frontend/src/pages/Home.tsx` — product grid; search input (`data-testid="home-search"`), category select (`data-testid="home-category-filter"`), grade select (`data-testid="home-grade-filter"`); sold-out badge; calls `getProducts`.
+- [x] **B-11** Create `frontend/src/pages/Product.tsx` — detail view; qty picker (`data-testid="product-qty-input"`); Add to Cart button (`data-testid="product-add-to-cart"`) disabled when stock = 0 or qty > stock.
+- [x] **B-12** Create `frontend/src/pages/Cart.tsx` — line items, qty change, remove; subtotal + shipping + total display.
+- [x] **B-13** Create `frontend/src/pages/Checkout.tsx` — form (name, phone, email, address); inline validation; submit calls `createOrder`; `data-testid` on every field and the submit button.
+- [x] **B-14** Create `frontend/src/pages/Confirmation.tsx` — shows order code and total.
+- [x] **B-15** Create `frontend/src/pages/AdminProducts.tsx` — product table; Add / Edit modal form; calls `createProduct` / `updateProduct`.
+- [x] **B-16** Create `frontend/src/pages/AdminOrders.tsx` — orders table, newest first; calls `getOrders`.
+- [x] **B-17** Create `frontend/src/main.tsx` — React root with `<BrowserRouter>`, `<CartProvider>`, routes:
   - `/` → Home
   - `/products/:id` → Product
   - `/cart` → Cart
@@ -84,9 +84,9 @@ FR-01 (catalogue) · FR-02 (product detail) · FR-03 (cart) · FR-04 (checkout) 
   - `/confirmation` → Confirmation
   - `/admin/products` → AdminProducts
   - `/admin/orders` → AdminOrders
-- [ ] **B-18** Create `e2e/playwright.config.ts` — `channel: 'chrome'`, `baseURL: 'http://localhost:5173'`; starts dev server via `webServer`.
-- [ ] **B-19** Create `e2e/order.spec.ts` — Playwright test: open home → click product → add to cart → checkout → confirm order code shown; assert stock decremented via `GET /products/{id}`.
-- [ ] **B-20** Create `frontend/tests/cart.test.ts` — Vitest tests for cart context: add, update qty, remove, subtotal calc.
+- [x] **B-18** Create `e2e/playwright.config.ts` — `channel: 'chrome'`, `baseURL: 'http://localhost:5173'`; starts dev server via `webServer`.
+- [x] **B-19** Create `e2e/order.spec.ts` — Playwright test: open home → click product → add to cart → checkout → confirm order code shown; assert stock decremented via `GET /products/{id}`.
+- [x] **B-20** Create `frontend/tests/cart.test.ts` — Vitest tests for cart context: add, update qty, remove, subtotal calc.
 
 ---
 
